@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: booking-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/stagepass_booking
+      auto-index-creation: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+
+stagepass:
+  catalog:
+    base-url: http://localhost:8081
+  booking:
+    hold-duration: PT10M
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
